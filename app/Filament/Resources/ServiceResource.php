@@ -20,7 +20,7 @@ class ServiceResource extends Resource
 {
     use AdminOnly;
 
-    // Admin boleh menghapus (hapus lunak: is_deleted = 1). Layanan yang sudah
+    // Admin boleh menghapus (hapus lunak: IsDeleted = 1). Layanan yang sudah
     // dipakai booking ditolak oleh DefaultFieldsServiceProvider.
     public static function canDelete(Model $record): bool
     {
@@ -52,12 +52,47 @@ class ServiceResource extends Resource
                     // Unik di antara layanan yang belum dihapus (nama bekas layanan terhapus boleh dipakai lagi).
                     ->unique(
                         ignoreRecord: true,
-                        modifyRuleUsing: fn (Unique $rule) => $rule->where('is_deleted', 0),
+                        modifyRuleUsing: fn (Unique $rule) => $rule->where('IsDeleted', 0),
                     ),
                 Forms\Components\Textarea::make('description')
                     ->label('Deskripsi')
                     ->rows(3)
                     ->columnSpanFull(),
+                // ---- 7 field tambahan CRUD 3 ----
+                Forms\Components\Select::make('category')
+                    ->label('Kategori')
+                    ->options(Service::CATEGORIES)
+                    ->default('cuci')
+                    ->required()
+                    ->native(false),
+                Forms\Components\Select::make('vehicle_type')
+                    ->label('Cocok untuk')
+                    ->options(Service::VEHICLE_TYPES)
+                    ->default('semua')
+                    ->required()
+                    ->native(false),
+                Forms\Components\TextInput::make('short_description')
+                    ->label('Ringkasan (tampil di kartu)')
+                    ->maxLength(160)
+                    ->columnSpanFull(),
+                Forms\Components\Textarea::make('includes')
+                    ->label('Yang termasuk')
+                    ->helperText('Tulis satu item per baris, misalnya: Cuci eksterior')
+                    ->rows(4)
+                    ->maxLength(1000)
+                    ->columnSpanFull(),
+                Forms\Components\TextInput::make('badge')
+                    ->label('Label')
+                    ->placeholder('Terlaris')
+                    ->maxLength(30),
+                Forms\Components\TextInput::make('sort_order')
+                    ->label('Urutan tampil')
+                    ->helperText('Angka kecil tampil lebih dulu')
+                    ->numeric()
+                    ->default(0)
+                    ->minValue(0)
+                    ->maxValue(999)
+                    ->required(),
                 Forms\Components\TextInput::make('price')
                     ->label('Harga (informasi)')
                     ->numeric()
@@ -74,6 +109,9 @@ class ServiceResource extends Resource
                 Forms\Components\Toggle::make('is_active')
                     ->label('Aktif (tampil ke pelanggan)')
                     ->default(true),
+                Forms\Components\Toggle::make('is_featured')
+                    ->label('Layanan pilihan (tampil di beranda)')
+                    ->default(false),
             ])
             ->columns(2);
     }
@@ -86,6 +124,15 @@ class ServiceResource extends Resource
                     ->label('Layanan')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('category')
+                    ->label('Kategori')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state) => Service::CATEGORIES[$state] ?? $state)
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('badge')
+                    ->label('Label')
+                    ->placeholder('-')
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
                     ->formatStateUsing(fn ($state) => Format::rupiah($state))
@@ -98,11 +145,22 @@ class ServiceResource extends Resource
                     ->label('Booking')
                     ->counts('bookings')
                     ->sortable(),
+                Tables\Columns\IconColumn::make('is_featured')
+                    ->label('Pilihan')
+                    ->boolean()
+                    ->toggleable(),
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->label('Urutan')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label('Aktif'),
             ])
             ->defaultSort('price')
             ->filters([
+                Tables\Filters\SelectFilter::make('category')
+                    ->label('Kategori')
+                    ->options(Service::CATEGORIES),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Status')
                     ->placeholder('Semua')

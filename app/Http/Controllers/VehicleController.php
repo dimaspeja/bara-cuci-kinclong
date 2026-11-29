@@ -29,7 +29,7 @@ class VehicleController extends Controller
         $data = $request->validate([
             'plate_number' => [
                 'required', 'string', 'max:15',
-                Rule::unique('vehicles', 'plate_number')->where('user_id', $user->id)->where('is_deleted', 0),
+                Rule::unique('vehicles', 'plate_number')->where('user_id', $user->id)->where('IsDeleted', 0),
             ],
             'type' => ['required', Rule::in(array_keys(Vehicle::TYPES))],
             'brand' => ['required', 'string', 'max:50'],
@@ -64,7 +64,7 @@ class VehicleController extends Controller
                 'required', 'string', 'max:15',
                 Rule::unique('vehicles', 'plate_number')
                     ->where('user_id', $request->user()->id)
-                    ->where('is_deleted', 0)
+                    ->where('IsDeleted', 0)
                     ->ignore($vehicle->id),
             ],
             'type' => ['required', Rule::in(array_keys(Vehicle::TYPES))],

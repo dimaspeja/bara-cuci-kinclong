@@ -83,9 +83,9 @@ class ServiceCrudTest extends TestCase
             'name' => 'Cuci Premium',
             'duration_minutes' => 90,
             'is_active' => 1,
-            'is_deleted' => 0,
-            'created_by' => $this->admin->id,
-            'updated_by' => $this->admin->id,
+            'IsDeleted' => 0,
+            'CreatedBy' => (string) $this->admin->id,
+            'LastUpdatedBy' => (string) $this->admin->id,
         ]);
     }
 
@@ -166,7 +166,7 @@ class ServiceCrudTest extends TestCase
         $this->assertDatabaseHas('services', [
             'id' => $service->id,
             'name' => 'Cuci Reguler Plus',
-            'updated_by' => $other->id,
+            'LastUpdatedBy' => (string) $other->id,
         ]);
     }
 
@@ -216,7 +216,7 @@ class ServiceCrudTest extends TestCase
             ->assertNotified('Layanan dihapus.');
 
         // Baris tetap ada di database, hanya ditandai terhapus.
-        $this->assertDatabaseHas('services', ['id' => $service->id, 'is_deleted' => 1]);
+        $this->assertDatabaseHas('services', ['id' => $service->id, 'IsDeleted' => 1]);
         $this->assertNull(Service::find($service->id));
 
         $this->get('/services')->assertDontSee('Cuci Reguler');
@@ -231,7 +231,7 @@ class ServiceCrudTest extends TestCase
             ->callTableAction('hapus', $service)
             ->assertNotified('Layanan tidak bisa dihapus');
 
-        $this->assertDatabaseHas('services', ['id' => $service->id, 'is_deleted' => 0]);
+        $this->assertDatabaseHas('services', ['id' => $service->id, 'IsDeleted' => 0]);
     }
 
     public function test_deleted_service_name_can_be_used_again(): void

@@ -63,8 +63,13 @@
                     <x-ikon :name="str_contains(strtolower($service->name), 'detailing') ? 'sparkles' : 'car'" class="h-14 w-14 opacity-90" />
                 </div>
                 <div class="flex flex-1 flex-col p-4">
-                    <h3 class="font-bold text-slate-800">{{ $service->name }}</h3>
-                    <p class="mt-1 flex-1 text-sm text-slate-500">{{ $service->description }}</p>
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-bold text-slate-800">{{ $service->name }}</h3>
+                        @if ($service->badge)
+                            <span class="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand">{{ $service->badge }}</span>
+                        @endif
+                    </div>
+                    <p class="mt-1 flex-1 text-sm text-slate-500">{{ $service->summary() }}</p>
                     <p class="mt-3 text-lg font-extrabold text-brand">{{ $service->priceLabel() }}</p>
                     <p class="text-xs text-slate-400">± {{ $service->duration_minutes }} menit</p>
                     <a href="{{ route('bookings.create', ['service' => $service->id]) }}"
