@@ -11,30 +11,18 @@ class HomeController extends Controller
     /** Menu utama (publik). */
     public function landing()
     {
-        $services = $this->activeServices();
-
-        // "Layanan Pilihan": hanya yang ditandai pilihan; jika belum ada yang ditandai, tampilkan semua.
-        $featured = $services->where('is_featured', true)->values();
-
         return view('landing', [
-            'services' => $featured->isNotEmpty() ? $featured : $services,
+            'services' => $this->activeServices(),
         ]);
     }
 
-    /** Daftar layanan; ?q=... dari kolom cari di navbar, ?kategori=... dari tab kategori. */
+    /** Daftar layanan; kolom pencarian di navbar mengirim ?q=... */
     public function services(Request $request)
     {
         $keyword = trim((string) $request->query('q', ''));
-        $category = (string) $request->query('kategori', '');
-        if (! array_key_exists($category, Service::CATEGORIES)) {
-            $category = '';
-        }
 
         return view('services', [
-            'services' => $this->activeServices($keyword, $category),
-            'categories' => Service::CATEGORIES,
-            'category' => $category,
-            'keyword' => $keyword,
+            'services' => $this->activeServices($keyword),
         ]);
     }
 
@@ -63,15 +51,13 @@ class HomeController extends Controller
         ]);
     }
 
-    private function activeServices(string $keyword = '', string $category = '')
+    private function activeServices(string $keyword = '')
     {
         return Service::where('is_active', true)
-            ->when($category !== '', fn ($query) => $query->where('category', $category))
             ->when($keyword !== '', function ($query) use ($keyword) {
                 $like = '%'.addcslashes($keyword, '%_\\').'%';
                 $query->where(fn ($q) => $q->where('name', 'like', $like)->orWhere('description', 'like', $like));
             })
-            ->orderBy('sort_order')
             ->orderBy('price')
             ->get();
     }

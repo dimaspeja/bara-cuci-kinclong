@@ -27,8 +27,15 @@
                 {{-- 3. Kolom kata sandi --}}
                 <div>
                     <label for="password" class="text-sm font-semibold text-[#0b2d4b]">Kata sandi</label>
-                    <input id="password" name="password" type="password" required placeholder="••••••••"
-                           class="mt-1 w-full rounded-md border border-slate-200 bg-slate-100 px-4 py-2.5 text-slate-700 placeholder-slate-400 focus:border-[#22b5d1] focus:outline-none focus:ring-2 focus:ring-[#22b5d1]/30">
+                    <div class="relative">
+                        <input id="password" name="password" type="password" required placeholder="••••••••"
+                               class="mt-1 w-full rounded-md border border-slate-200 bg-slate-100 py-2.5 pl-4 pr-12 text-slate-700 placeholder-slate-400 focus:border-[#22b5d1] focus:outline-none focus:ring-2 focus:ring-[#22b5d1]/30">
+                        <button type="button" onclick="var i=document.getElementById('password');var h=i.type==='password';i.type=h?'text':'password';this.setAttribute('aria-label',h?'Sembunyikan kata sandi':'Tampilkan kata sandi');this.querySelector('.eye-on').classList.toggle('hidden',h);this.querySelector('.eye-off').classList.toggle('hidden',!h)"
+                                aria-label="Tampilkan kata sandi" class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-700">
+                            <svg class="eye-on h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.04 12.32a1 1 0 0 1 0-.64C3.42 8.2 7.36 5 12 5s8.58 3.2 9.96 6.68a1 1 0 0 1 0 .64C20.58 15.8 16.64 19 12 19s-8.58-3.2-9.96-6.68Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <svg class="eye-off hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58a2 2 0 0 0 2.84 2.84M9.88 5.09A9.7 9.7 0 0 1 12 5c4.64 0 8.58 3.2 9.96 6.68a1 1 0 0 1 0 .64 10.5 10.5 0 0 1-2.93 4.04M6.6 6.6A10.5 10.5 0 0 0 2.04 11.68a1 1 0 0 0 0 .64C3.42 15.8 7.36 19 12 19c1.7 0 3.3-.4 4.7-1.1"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 {{-- 4. Ingat saya (tautan "Lupa kata sandi?" belum ada fiturnya) --}}
