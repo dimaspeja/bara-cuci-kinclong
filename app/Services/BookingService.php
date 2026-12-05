@@ -219,7 +219,7 @@ class BookingService
             'from_status' => $from?->value,
             'to_status' => $to->value,
             'changed_by' => $actor->id,
-            'created_at' => now(),
+            'CreatedDate' => now(),
         ]);
     }
 

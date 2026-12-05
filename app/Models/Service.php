@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Support\Format;
+use App\Models\Concerns\HasDefaultFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
+    use HasDefaultFields;
+
     protected $guarded = [];
 
     protected function casts(): array

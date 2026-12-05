@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasDefaultFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BookingStatusLog extends Model
 {
+    use HasDefaultFields;
+
     public $timestamps = false;
 
     protected $guarded = [];
@@ -14,7 +17,7 @@ class BookingStatusLog extends Model
     protected function casts(): array
     {
         return [
-            'created_at' => 'datetime',
+            'CreatedDate' => 'datetime',
         ];
     }
 

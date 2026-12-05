@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Enums\WashJobStatus;
+use App\Models\Concerns\HasDefaultFields;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class WashJob extends Model
 {
+    use HasDefaultFields;
+
     protected $guarded = [];
 
     protected function casts(): array

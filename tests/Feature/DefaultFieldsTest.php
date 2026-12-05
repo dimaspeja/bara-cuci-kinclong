@@ -36,10 +36,10 @@ class DefaultFieldsTest extends TestCase
         $workflow = ['bookings', 'wash_jobs'];
 
         foreach (['users', 'services', 'vehicles', 'bookings', 'wash_jobs', 'booking_status_logs'] as $table) {
-            $statusColumn = in_array($table, $workflow, true) ? 'record_status' : 'status';
+            $statusColumn = in_array($table, $workflow, true) ? 'record_status' : 'Status';
 
             $this->assertTrue(
-                Schema::hasColumns($table, ['id', $statusColumn, 'is_deleted', 'created_by', 'created_at', 'updated_by', 'updated_at']),
+                Schema::hasColumns($table, ['id', $statusColumn, 'IsDeleted', 'CreatedBy', 'CreatedDate', 'LastUpdatedBy', 'LastUpdatedDate']),
                 "Tabel {$table} belum punya 7 default field."
             );
         }
@@ -52,10 +52,10 @@ class DefaultFieldsTest extends TestCase
         $this->actingAs($user)->post('/vehicles', $this->payload())->assertSessionHasNoErrors();
 
         $vehicle = Vehicle::firstOrFail();
-        $this->assertEquals($user->id, $vehicle->created_by);
-        $this->assertEquals($user->id, $vehicle->updated_by);
-        $this->assertEquals(1, $vehicle->status);
-        $this->assertEquals(0, $vehicle->is_deleted);
+        $this->assertEquals($user->id, $vehicle->CreatedBy);
+        $this->assertEquals($user->id, $vehicle->LastUpdatedBy);
+        $this->assertEquals(1, $vehicle->Status);
+        $this->assertEquals(0, $vehicle->IsDeleted);
     }
 
     public function test_updated_by_changes_when_another_user_edits(): void
@@ -70,8 +70,8 @@ class DefaultFieldsTest extends TestCase
         $vehicle->update(['brand' => 'Toyota']);
 
         $fresh = $vehicle->fresh();
-        $this->assertEquals($first->id, $fresh->created_by);
-        $this->assertEquals($second->id, $fresh->updated_by);
+        $this->assertEquals($first->id, $fresh->CreatedBy);
+        $this->assertEquals($second->id, $fresh->LastUpdatedBy);
     }
 
     public function test_delete_only_marks_is_deleted_and_hides_the_row(): void
@@ -82,7 +82,7 @@ class DefaultFieldsTest extends TestCase
 
         $this->actingAs($user)->delete("/vehicles/{$vehicle->id}")->assertSessionHasNoErrors();
 
-        $this->assertDatabaseHas('vehicles', ['id' => $vehicle->id, 'is_deleted' => 1]);
+        $this->assertDatabaseHas('vehicles', ['id' => $vehicle->id, 'IsDeleted' => 1]);
         $this->assertNull(Vehicle::find($vehicle->id));
         $this->assertNotNull(Vehicle::withoutGlobalScopes()->find($vehicle->id));
         $this->actingAs($user)->get('/vehicles')->assertDontSee('B 7777 GGG');

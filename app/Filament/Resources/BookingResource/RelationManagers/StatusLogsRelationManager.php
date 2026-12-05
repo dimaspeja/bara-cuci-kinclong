@@ -18,7 +18,7 @@ class StatusLogsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('to_status')
             ->columns([
-                Tables\Columns\TextColumn::make('created_at')->label('Waktu')->dateTime('d M Y H:i'),
+                Tables\Columns\TextColumn::make('CreatedDate')->label('Waktu')->dateTime('d M Y H:i'),
                 Tables\Columns\TextColumn::make('from_status')
                     ->label('Dari')
                     ->formatStateUsing(fn ($state) => $state ? BookingStatus::from($state)->label() : '-'),

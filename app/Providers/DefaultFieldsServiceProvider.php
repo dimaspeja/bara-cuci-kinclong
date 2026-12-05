@@ -16,9 +16,9 @@ use Illuminate\Support\ServiceProvider;
 
 /**
  * Mengisi dan menjaga 7 Default Fields di semua tabel utama:
- *  - created_by / updated_by terisi otomatis dari pengguna yang login
- *  - data yang is_deleted = 1 tidak tampil di query biasa
- *  - delete() tidak menghapus baris, hanya mengubah is_deleted menjadi 1
+ *  - CreatedBy / LastUpdatedBy terisi otomatis dari pengguna yang login
+ *  - data yang IsDeleted = 1 tidak tampil di query biasa
+ *  - delete() tidak menghapus baris, hanya mengubah IsDeleted menjadi 1
  */
 class DefaultFieldsServiceProvider extends ServiceProvider
 {
@@ -36,24 +36,24 @@ class DefaultFieldsServiceProvider extends ServiceProvider
 
         foreach ($models as $class) {
             $class::addGlobalScope('not_deleted', function (Builder $query) {
-                $query->where($query->getModel()->getTable().'.is_deleted', 0);
+                $query->where($query->getModel()->getTable().'.IsDeleted', 0);
             });
 
             $class::creating(function (Model $model) {
                 $userId = auth()->id();
                 if ($userId !== null) {
-                    $model->created_by ??= $userId;
-                    $model->updated_by ??= $userId;
+                    $model->CreatedBy ??= $userId;
+                    $model->LastUpdatedBy ??= $userId;
                 }
-                if ($model instanceof BookingStatusLog && $model->updated_at === null) {
-                    $model->updated_at = now()->toDateTimeString();
+                if ($model instanceof BookingStatusLog && $model->LastUpdatedDate === null) {
+                    $model->LastUpdatedDate = now()->toDateTimeString();
                 }
             });
 
             $class::updating(function (Model $model) {
                 $userId = auth()->id();
-                if ($userId !== null && ! $model->isDirty('updated_by')) {
-                    $model->updated_by = $userId;
+                if ($userId !== null && ! $model->isDirty('LastUpdatedBy')) {
+                    $model->LastUpdatedBy = $userId;
                 }
             });
 
@@ -65,7 +65,7 @@ class DefaultFieldsServiceProvider extends ServiceProvider
                 }
 
                 // Hapus lunak: tandai saja, jangan hapus barisnya.
-                $model->forceFill(['is_deleted' => 1])->save();
+                $model->forceFill(['IsDeleted' => 1])->save();
 
                 return false;
             });

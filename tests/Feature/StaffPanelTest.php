@@ -88,7 +88,7 @@ class StaffPanelTest extends TestCase
         $booking->refresh();
         $this->assertSame(BookingStatus::Confirmed, $booking->status);
         $this->assertSame(WashJobStatus::Waiting, $booking->washJob->status);
-        $this->assertEquals($staff->id, $booking->updated_by);
+        $this->assertEquals($staff->id, $booking->LastUpdatedBy);
     }
 
     public function test_staff_can_cancel_a_booking_with_a_reason(): void
