@@ -1,33 +1,32 @@
-FASE 6 - Panel Staff (/admin)
+FITUR: KARTU BOOKING AKTIF DI DASHBOARD ADMIN (versi 3: klik untuk rincian)
+===========================================================================
+Menggantikan versi sebelumnya. Nama file sama, jadi tinggal timpa.
 
-CARA PASANG
-1. Ekstrak zip ini ke folder project (yang ada artisan), pilih "Replace" untuk file yang sama.
-2. php artisan test           (tidak ada migrasi baru di fase ini)
-3. php artisan serve, login sebagai STAFF, buka /admin
+TAMPILAN
+  Sebelum diklik: kartu kecil berisi logo kendaraan + "Merek Model (Plat)".
+    Logo motor untuk kendaraan bertipe Motor, logo mobil untuk Mobil/SUV/Lainnya.
+    Contoh: Honda Brio (B 1234 ABC)
+  Setelah diklik: jendela "Lacak Booking #KODE" berisi
+    - kendaraan + layanan + pelanggan, status, estimasi selesai (kalau sedang dicuci)
+    - alur 4 tahap Dibuat > Dikonfirmasi > Dicuci > Selesai, lengkap dengan jam dan nama staff
+        hijau = sudah dilewati, abu-abu = belum, merah = dibatalkan (beserta alasannya)
+        tahap yang sedang berjalan (Dicuci) diberi lingkaran dan label "Sedang dicuci"
+    - harga (estimasi), tombol "Hubungi Pelanggan" (jika ada telepon) dan "Lihat Rincian Booking"
+    - tutup dengan tombol X, klik area gelap, atau tombol Esc
+  Yang tampil: booking belum selesai + yang dibatalkan hari ini. Booking selesai tidak tampil.
+  Memuat ulang otomatis tiap 10 detik. Maksimal 12 kartu.
+  Kartu/logo menjadi merah kalau booking dibatalkan.
 
-YANG ADA DI FASE 6
-Menu Booking (Operasional > Booking)
-- Tab cepat: Semua, Menunggu (dengan angka), Hari ini, Sedang dicuci
-- Tombol di tiap baris dan di halaman Detail: Konfirmasi, Mulai cuci, Selesai, Batalkan (wajib isi alasan)
-- Alur status dijaga: pending > confirmed > in_progress > completed, atau dibatalkan
-- Riwayat perubahan status tampil di halaman Detail
+FILE (timpa kalau sudah ada):
+  app\Filament\Widgets\BookingTrackingWidget.php
+  resources\views\filament\widgets\booking-tracking.blade.php
+  tests\Feature\BookingTrackingWidgetTest.php
 
-Menu Antrian Cuci (Operasional > Antrian Cuci)  <-- BARU
-- Tab: Antrian (default), Selesai, Semua
-- Tombol "Mulai cuci" dan "Selesai" langsung dari antrian (sebelumnya hanya baca)
-- Kolom Catatan pelanggan, staff yang mengerjakan, jam mulai, jam selesai, durasi
+CARA PASANG:
+  1. Salin isi folder app, resources, tests dari zip ke folder project.
+  2. php artisan optimize:clear
+  3. php artisan test --filter=BookingTrackingWidgetTest
+  4. Buka /admin, Ctrl+F5, scroll ke widget "Booking aktif" (paling bawah).
 
-Catatan: staff dan admin sama-sama boleh memakai kedua menu ini. Pelanggan mendapat 403.
-
-FILE BARU
-tests/Feature/StaffPanelTest.php   (6 tes)
-
-FILE YANG DITIMPA
-app/Filament/Resources/BookingResource.php      (hanya method run() dijadikan public)
-app/Filament/Resources/BookingResource/Pages/ListBookings.php
-app/Filament/Resources/WashJobResource.php
-app/Filament/Resources/WashJobResource/Pages/ListWashJobs.php
-
-CATATAN
-tests\Feature\ExampleTest.php bawaan Laravel akan gagal ("no such table"). Hapus file itu
-atau tambahkan "use RefreshDatabase;" di dalamnya.
+MEMINDAHKAN POSISI: di BookingTrackingWidget.php ubah angka  $sort = 7.  Angka 0 = paling atas.
+Tidak ada migrasi. Widget terdaftar otomatis.
