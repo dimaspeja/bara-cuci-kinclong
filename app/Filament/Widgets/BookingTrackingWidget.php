@@ -28,7 +28,7 @@ class BookingTrackingWidget extends Widget
 {
     protected static string $view = 'filament.widgets.booking-tracking';
 
-    protected static ?int $sort = 7;
+    protected static ?int $sort = 3;
 
     /** Tampil langsung saat halaman dibuka, tanpa menunggu pemuatan terpisah. */
     protected static bool $isLazy = false;

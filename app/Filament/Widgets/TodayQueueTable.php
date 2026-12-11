@@ -11,7 +11,7 @@ use Filament\Widgets\TableWidget;
 /** Dashboard: antrian booking hari ini, urut dari jam paling awal. */
 class TodayQueueTable extends TableWidget
 {
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 5;
 
     /** Tampil langsung saat halaman dibuka, tanpa menunggu pemuatan terpisah. */
     protected static bool $isLazy = false;

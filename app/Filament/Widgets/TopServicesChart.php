@@ -11,7 +11,7 @@ class TopServicesChart extends ChartWidget
 {
     protected static ?string $heading = 'Layanan terpopuler bulan ini';
 
-    protected static ?int $sort = 6;
+    protected static ?int $sort = 7;
 
     /** Tampil langsung saat halaman dibuka, tanpa menunggu pemuatan terpisah. */
     protected static bool $isLazy = false;

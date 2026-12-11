@@ -10,7 +10,7 @@ class BookingsChart extends ChartWidget
 {
     protected static ?string $heading = 'Booking 7 hari terakhir';
 
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 4;
 
     protected int|string|array $columnSpan = 'full';
 

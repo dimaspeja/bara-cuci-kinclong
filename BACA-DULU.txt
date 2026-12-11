@@ -26,7 +26,11 @@ CARA PASANG:
   1. Salin isi folder app, resources, tests dari zip ke folder project.
   2. php artisan optimize:clear
   3. php artisan test --filter=BookingTrackingWidgetTest
-  4. Buka /admin, Ctrl+F5, scroll ke widget "Booking aktif" (paling bawah).
+  4. Buka /admin, Ctrl+F5, scroll ke widget "Booking aktif" (di bawah "Estimasi pendapatan bulan ini").
 
-MEMINDAHKAN POSISI: di BookingTrackingWidget.php ubah angka  $sort = 7.  Angka 0 = paling atas.
+URUTAN DASHBOARD (angka $sort di tiap file widget; makin kecil makin ke atas):
+  1 BookingStatsOverview, 2 RevenueStat, 3 BookingTrackingWidget (BARU DI SINI), 4 BookingsChart,
+  5 TodayQueueTable, 6 BookingStatusChart, 7 TopServicesChart.
+  File BookingsChart, TodayQueueTable, BookingStatusChart, TopServicesChart di zip ini hanya berubah
+  satu baris ($sort bertambah 1) supaya widget lacak muat di bawah estimasi pendapatan.
 Tidak ada migrasi. Widget terdaftar otomatis.

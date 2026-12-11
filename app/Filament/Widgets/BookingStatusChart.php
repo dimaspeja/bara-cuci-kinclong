@@ -11,7 +11,7 @@ class BookingStatusChart extends ChartWidget
 {
     protected static ?string $heading = 'Status booking bulan ini';
 
-    protected static ?int $sort = 5;
+    protected static ?int $sort = 6;
 
     /** Tampil langsung saat halaman dibuka, tanpa menunggu pemuatan terpisah. */
     protected static bool $isLazy = false;
