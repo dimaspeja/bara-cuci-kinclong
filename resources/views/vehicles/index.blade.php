@@ -10,48 +10,51 @@
     <h1 class="text-2xl font-bold">Kendaraan saya</h1>
 
     <div class="mt-6 grid gap-6 md:grid-cols-12">
-        <div class="md:col-span-8">
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 text-xs uppercase text-slate-500">
-                        <tr>
-                            <th class="px-4 py-2">Plat</th>
-                            <th class="px-4 py-2">Jenis</th>
-                            <th class="px-4 py-2">Merek / Model</th>
-                            <th class="px-4 py-2">Warna</th>
-                            <th class="px-4 py-2">Tahun</th>
-                            <th class="px-4 py-2"></th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse ($vehicles as $vehicle)
-                            <tr>
-                                <td class="whitespace-nowrap px-4 py-2 font-medium">{{ $vehicle->plate_number }}</td>
-                                <td class="whitespace-nowrap px-4 py-2">{{ $vehicle->typeLabel() }}</td>
-                                <td class="px-4 py-2">
-                                    {{ $vehicle->brand }} {{ $vehicle->model }}
-                                    @if ($vehicle->note)
-                                        <div class="text-xs text-slate-500">{{ $vehicle->note }}</div>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-2">{{ $vehicle->color }}</td>
-                                <td class="px-4 py-2">{{ $vehicle->year }}</td>
-                                <td class="px-4 py-2">
-                                    <div class="flex items-center justify-end gap-3 whitespace-nowrap">
-                                        <a href="{{ route('vehicles.edit', $vehicle) }}" class="text-sky-600 hover:underline">Ubah</a>
-                                        <form method="POST" action="{{ route('vehicles.destroy', $vehicle) }}"
-                                              onsubmit="return confirm('Hapus kendaraan ini?')">
-                                            @csrf @method('DELETE')
-                                            <button class="text-rose-600 hover:underline">Hapus</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">Belum ada kendaraan.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
+<div class="min-w-0 md:col-span-8">
+<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+        <tr>
+            <th class="px-3 py-2 sm:px-4">Plat</th>
+            <th class="hidden px-4 py-2 sm:table-cell">Jenis</th>
+            <th class="px-3 py-2 sm:px-4">Merek / Model</th>
+            <th class="hidden px-4 py-2 sm:table-cell">Warna</th>
+            <th class="hidden px-4 py-2 sm:table-cell">Tahun</th>
+            <th class="px-3 py-2 sm:px-4"></th>
+        </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+        @forelse ($vehicles as $vehicle)
+            <tr>
+                <td class="whitespace-nowrap px-3 py-2 font-medium sm:px-4">{{ $vehicle->plate_number }}</td>
+                <td class="hidden whitespace-nowrap px-4 py-2 sm:table-cell">{{ $vehicle->typeLabel() }}</td>
+                <td class="px-3 py-2 sm:px-4">
+                    {{ $vehicle->brand }} {{ $vehicle->model }}
+                    <div class="text-xs text-slate-500 sm:hidden">
+                        {{ $vehicle->typeLabel() }} · {{ $vehicle->color }} · {{ $vehicle->year }}
+                    </div>
+                    @if ($vehicle->note)
+                        <div class="text-xs text-slate-500">{{ $vehicle->note }}</div>
+                    @endif
+                </td>
+                <td class="hidden px-4 py-2 sm:table-cell">{{ $vehicle->color }}</td>
+                <td class="hidden px-4 py-2 sm:table-cell">{{ $vehicle->year }}</td>
+                <td class="px-3 py-2 sm:px-4">
+                    <div class="flex items-center justify-end gap-3 whitespace-nowrap">
+                        <a href="{{ route('vehicles.edit', $vehicle) }}" class="text-sky-600 hover:underline">Ubah</a>
+                        <form method="POST" action="{{ route('vehicles.destroy', $vehicle) }}"
+                              onsubmit="return confirm('Hapus kendaraan ini?')">
+                            @csrf @method('DELETE')
+                            <button class="text-rose-600 hover:underline">Hapus</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        @empty
+            <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">Belum ada kendaraan.</td></tr>
+        @endforelse
+    </tbody>
+</table>
             </div>
         </div>
 
